@@ -3,9 +3,11 @@
 import 'package:asfasfasf/views/ediet_view.dart';
 import 'package:asfasfasf/views/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:asfasfasf/controller/notes_controller.dart';
+import 'package:asfasfasf/constants/app_strings.dart';
 
 class DetailsPage extends StatelessWidget {
   final NotesController _controller = Get.find();
@@ -19,7 +21,7 @@ class DetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Details '),
+        title: const Text(AppStrings.detailsTitle),
         actions: [
           IconButton(
               onPressed: () => Get.to(() => EditPage(index: index)),
@@ -32,37 +34,36 @@ class DetailsPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          padding: EdgeInsets.symmetric(vertical: 20.h),
                           child: TextButton(
                             onPressed: () {
                               Get.defaultDialog(
                                 confirmTextColor: Colors.black54,
-                                buttonColor: Colors.amber,
+                                buttonColor: const Color(0xFFFF5C65),
                                 onConfirm: () {
                                   _controller
                                       .deleteNote(_controller.notes[index].id!);
                                   Get.offAll(HomePage());
                                 },
-                                middleText:
-                                    "Are you sure you want to Delete this note",
+                                middleText: AppStrings.confirmDeleteNoteMessage,
                                 onCancel: () => Get.back(),
                               );
                             },
-                            child: const Row(
+                            child: Row(
                               children: [
                                 SizedBox(
-                                  width: 20,
+                                  width: 20.w,
                                 ),
-                                Icon(
+                                const Icon(
                                   Icons.delete,
                                 ),
                                 SizedBox(
-                                  width: 20,
+                                  width: 20.w,
                                 ),
                                 Text(
-                                  "Delete",
+                                  AppStrings.delete,
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 20.sp,
                                   ),
                                 ),
                               ],
@@ -70,7 +71,7 @@ class DetailsPage extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          padding: EdgeInsets.symmetric(vertical: 20.h),
                           child: TextButton(
                             onPressed: () {
                               _controller.shareNote(
@@ -78,21 +79,21 @@ class DetailsPage extends StatelessWidget {
                                 _controller.notes[index].content!,
                               );
                             },
-                            child: const Row(
+                            child: Row(
                               children: [
                                 SizedBox(
-                                  width: 20,
+                                  width: 20.w,
                                 ),
-                                Icon(
+                                const Icon(
                                   Icons.share,
                                 ),
                                 SizedBox(
-                                  width: 20,
+                                  width: 20.w,
                                 ),
                                 Text(
-                                  "Share",
+                                  AppStrings.share,
                                   style: TextStyle(
-                                    fontSize: 20,
+                                    fontSize: 20.sp,
                                   ),
                                 ),
                               ],
@@ -100,47 +101,47 @@ class DetailsPage extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(
-                            left: 20,
-                            top: 10,
+                          padding: EdgeInsets.only(
+                            left: 20.w,
+                            top: 10.h,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Created :  ${_controller.notes[index].timeCreated!}",
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 15,
-                              ),
-                              Text(
-                                "Content Word Count :  ${_controller.notes[index].contentWordCount.toString()}",
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 15,
-                              ),
-                              Text(
-                                "Content Character Count :  ${_controller.notes[index].contentCharCount.toString()}",
-                                style: const TextStyle(
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 150,
-                              ),
-                              const Text(
-                                "Created by Omar Khalifa",
+                                "${AppStrings.createdLabel}  ${_controller.notes[index].timeCreated!}",
                                 style: TextStyle(
-                                  fontSize: 20,
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(
+                                height: 15.h,
+                              ),
+                              Text(
+                                "${AppStrings.contentWordCountLabel}  ${_controller.notes[index].contentWordCount.toString()}",
+                                style: TextStyle(
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(
+                                height: 15.h,
+                              ),
+                              Text(
+                                "${AppStrings.contentCharCountLabel}  ${_controller.notes[index].contentCharCount.toString()}",
+                                style: TextStyle(
+                                  fontSize: 20.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(
+                                height: 15.h,
+                              ),
+                              Text(
+                                AppStrings.createdForYara,
+                                style: TextStyle(
+                                  fontSize: 20.sp,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -159,46 +160,46 @@ class DetailsPage extends StatelessWidget {
       body: GetBuilder<NotesController>(
         builder: (_) => Scrollbar(
           child: Container(
-            padding: const EdgeInsets.only(
-              left: 15,
-              right: 15,
+            padding: EdgeInsets.only(
+              left: 15.w,
+              right: 15.w,
             ),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                   SelectableText(
                     _controller.notes[index].title!,
-                    style: const TextStyle(
-                      fontSize: 27,
+                    style: TextStyle(
+                      fontSize: 27.sp,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  const SizedBox(
-                    height: 15,
+                  SizedBox(
+                    height: 15.h,
                   ),
                   Text(
-                    "Last Edited : ${_controller.notes[index].timeEdited!}",
+                    "${AppStrings.lastEditedLabel} ${_controller.notes[index].timeEdited!}",
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 17.sp,
                       fontWeight: FontWeight.bold,
                       color: Colors.grey[600],
                     ),
                   ),
-                  const SizedBox(
-                    height: 15,
+                  SizedBox(
+                    height: 15.h,
                   ),
                   SelectableText(
                     _controller.notes[index].content!,
-                    style: const TextStyle(
-                      fontSize: 22,
+                    style: TextStyle(
+                      fontSize: 22.sp,
                     ),
                   ),
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                 ],
               ),
@@ -212,15 +213,15 @@ class DetailsPage extends StatelessWidget {
   Widget TitleText() {
     return Text(
       _controller.notes[index].title!,
-      style: const TextStyle(
-          fontSize: 27, fontWeight: FontWeight.bold, letterSpacing: 1),
+      style: TextStyle(
+          fontSize: 27.sp, fontWeight: FontWeight.bold, letterSpacing: 1),
     );
   }
 
   Widget ContentText() {
     return Text(_controller.notes[index].content!,
-        style: const TextStyle(
-          fontSize: 22,
+        style: TextStyle(
+          fontSize: 22.sp,
         ));
   }
 }

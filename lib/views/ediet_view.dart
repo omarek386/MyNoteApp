@@ -2,9 +2,11 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import 'package:asfasfasf/controller/notes_controller.dart';
+import 'package:asfasfasf/constants/app_strings.dart';
 
 class EditPage extends StatelessWidget {
   int index;
@@ -23,7 +25,7 @@ class EditPage extends StatelessWidget {
     log(_controller.notes[index].timeCreated.toString());
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Edit'),
+          title: const Text(AppStrings.editNoteTitle),
           leading: IconButton(
               onPressed: () {
                 if (_controller.titleController.text !=
@@ -32,7 +34,7 @@ class EditPage extends StatelessWidget {
                         _controller.notes[index].content) {
                   Get.defaultDialog(
                     confirmTextColor: Colors.black54,
-                    buttonColor: Colors.amber,
+                    buttonColor: const Color(0xFFFF5C65),
                     onConfirm: () {
                       Get.back();
                       _controller.updateNote(
@@ -40,10 +42,9 @@ class EditPage extends StatelessWidget {
                           timeCreated: _controller.notes[index].timeCreated!);
                       Get.back();
                     },
-                    middleText:
-                        "Are you sure you want to exit with out saving?",
-                    textConfirm: 'Save',
-                    textCancel: 'Discard',
+                    middleText: AppStrings.exitWithoutSavingMessage,
+                    textConfirm: AppStrings.save,
+                    textCancel: AppStrings.discard,
                     onCancel: () {
                       Get.back();
                       Get.back();
@@ -56,7 +57,7 @@ class EditPage extends StatelessWidget {
               icon: const Icon(Icons.arrow_back))),
       body: SingleChildScrollView(
         child: Container(
-          padding: const EdgeInsets.only(top: 15, left: 15, right: 15),
+          padding: EdgeInsets.only(top: 15.h, left: 15.w, right: 15.w),
           child: Column(
             children: <Widget>[
               titleInput(),
@@ -82,15 +83,15 @@ class EditPage extends StatelessWidget {
   Widget titleInput() {
     return TextField(
       controller: _controller.titleController,
-      style: const TextStyle(
-        fontSize: 27,
+      style: TextStyle(
+        fontSize: 27.sp,
         fontWeight: FontWeight.bold,
       ),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
           border: InputBorder.none,
-          hintText: 'Title',
+          hintText: AppStrings.hintTitle,
           hintStyle: TextStyle(
-            fontSize: 27,
+            fontSize: 27.sp,
             fontWeight: FontWeight.bold,
             letterSpacing: 1,
           )),
@@ -99,14 +100,14 @@ class EditPage extends StatelessWidget {
 
   Widget contentInput() {
     return TextField(
-      style: const TextStyle(fontSize: 22),
+      style: TextStyle(fontSize: 22.sp),
       maxLines: null,
       controller: _controller.contentController,
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         border: InputBorder.none,
-        hintText: 'Content',
+        hintText: AppStrings.hintContent,
         hintStyle: TextStyle(
-          fontSize: 22,
+          fontSize: 22.sp,
         ),
       ),
       keyboardType: TextInputType.multiline,

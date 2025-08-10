@@ -1,5 +1,7 @@
 import 'package:asfasfasf/controller/notes_controller.dart';
+import 'package:asfasfasf/constants/app_strings.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class AddNewNotePage extends StatelessWidget {
@@ -16,15 +18,15 @@ class AddNewNotePage extends StatelessWidget {
             onPressed: () {
               Get.defaultDialog(
                 confirmTextColor: Colors.black54,
-                buttonColor: Colors.amber,
+                buttonColor: const Color(0xFFFF5C65),
                 onConfirm: () {
                   Get.back();
                   _controller.addNote();
                   Get.back();
                 },
-                middleText: "Are you sure you want to exit with out saving?",
-                textConfirm: 'Save',
-                textCancel: 'Discard',
+                middleText: AppStrings.exitWithoutSavingMessage,
+                textConfirm: AppStrings.save,
+                textCancel: AppStrings.discard,
                 onCancel: () {
                   Get.back();
                   Get.back();
@@ -32,12 +34,12 @@ class AddNewNotePage extends StatelessWidget {
               );
             },
             icon: const Icon(Icons.arrow_back)),
-        title: const Text('Add New Note'),
+        title: const Text(AppStrings.addNoteTitle),
       ),
       body: SingleChildScrollView(
         child: Container(
           // color: Colors.red,
-          padding: const EdgeInsets.only(top: 15, left: 15, right: 15),
+          padding: EdgeInsets.only(top: 15.h, left: 15.w, right: 15.w),
           child: Column(
             // mainAxisSize: MainAxisSize.max,
             // mainAxisAlignment: MainAxisAlignment.center,
@@ -63,15 +65,15 @@ class AddNewNotePage extends StatelessWidget {
   Widget titleInput() {
     return TextField(
       controller: _controller.titleController,
-      style: const TextStyle(
-        fontSize: 27,
+      style: TextStyle(
+        fontSize: 27.sp,
         fontWeight: FontWeight.bold,
       ),
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
           border: InputBorder.none,
-          hintText: 'Title',
+          hintText: AppStrings.hintTitle,
           hintStyle: TextStyle(
-            fontSize: 27,
+            fontSize: 27.sp,
             fontWeight: FontWeight.bold,
             letterSpacing: 1,
           )),
@@ -80,14 +82,14 @@ class AddNewNotePage extends StatelessWidget {
 
   Widget contentInput() {
     return TextField(
-      style: const TextStyle(fontSize: 22),
+      style: TextStyle(fontSize: 22.sp),
       maxLines: null,
       controller: _controller.contentController,
-      decoration: const InputDecoration(
+      decoration: InputDecoration(
         border: InputBorder.none,
-        hintText: 'Content',
+        hintText: AppStrings.hintContent,
         hintStyle: TextStyle(
-          fontSize: 22,
+          fontSize: 22.sp,
         ),
       ),
       keyboardType: TextInputType.multiline,

@@ -1,6 +1,7 @@
 import 'package:asfasfasf/controller/notes_controller.dart';
 import 'package:asfasfasf/views/details_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:staggered_grid_view_flutter/widgets/staggered_grid_view.dart';
 import 'package:staggered_grid_view_flutter/widgets/staggered_tile.dart';
@@ -50,11 +51,11 @@ class SearchBarDddd extends SearchDelegate {
             },
           ).toList();
     return Container(
-      padding: const EdgeInsets.all(10),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       child: StaggeredGridView.countBuilder(
         itemCount: suggestList.length,
-        crossAxisSpacing: 10,
-        mainAxisSpacing: 10,
+        crossAxisSpacing: 10.w,
+        mainAxisSpacing: 10.h,
         crossAxisCount: 2,
         itemBuilder: (context, index) {
           return GestureDetector(
@@ -66,7 +67,7 @@ class SearchBarDddd extends SearchDelegate {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(10.r),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black38,
@@ -75,33 +76,33 @@ class SearchBarDddd extends SearchDelegate {
                   )
                 ],
               ),
-              padding: const EdgeInsets.all(10),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     suggestList[index].title!,
-                    style: const TextStyle(
-                      fontSize: 21,
+                    style: TextStyle(
+                      fontSize: 21.sp,
                       fontWeight: FontWeight.bold,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     softWrap: false,
                   ),
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                   Text(
                     suggestList[index].content!,
-                    style: const TextStyle(
-                      fontSize: 17,
+                    style: TextStyle(
+                      fontSize: 17.sp,
                     ),
                     maxLines: 6,
                   ),
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                   Text(controller.notes[index].timeEdited!)
                 ],

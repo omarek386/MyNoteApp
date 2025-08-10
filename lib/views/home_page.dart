@@ -1,8 +1,10 @@
 import 'package:asfasfasf/controller/notes_controller.dart';
+import 'package:asfasfasf/constants/app_strings.dart';
 import 'package:asfasfasf/views/add_new_note_page.dart';
 import 'package:asfasfasf/views/details_page.dart';
 import 'package:asfasfasf/views/search_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:staggered_grid_view_flutter/widgets/staggered_grid_view.dart';
@@ -18,7 +20,7 @@ class HomePage extends StatelessWidget {
       builder: (_) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Notes'),
+            title: const Text(AppStrings.homeTitle),
             actions: [
               IconButton(
                   onPressed: () {
@@ -56,7 +58,7 @@ class popUpMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<PopupMenuItem<String>> dropDown = ['Delete All'].map(
+    List<PopupMenuItem<String>> dropDown = [AppStrings.deleteAll].map(
       (e) {
         return PopupMenuItem(
           value: e,
@@ -68,16 +70,16 @@ class popUpMenu extends StatelessWidget {
       itemBuilder: (context) => dropDown,
       onSelected: (value) {
         switch (value) {
-          case 'Delete All':
+          case AppStrings.deleteAll:
             Get.defaultDialog(
-              textConfirm: 'Delete All',
+              textConfirm: AppStrings.deleteAll,
               confirmTextColor: Colors.black54,
               buttonColor: Colors.amber,
               onConfirm: () {
                 _controller.deleteAllNotes();
                 Get.back();
               },
-              middleText: "Are you sure you want to Delete All note",
+              middleText: AppStrings.confirmDeleteAllMessage,
               onCancel: () => Get.back(),
             );
             break;
@@ -98,7 +100,7 @@ class NoteView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(10),
+      margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
       child: StaggeredGridView.countBuilder(
         crossAxisCount: 2,
         itemCount: _controller.notes.length,
@@ -114,7 +116,7 @@ class NoteView extends StatelessWidget {
                 _controller.deleteNote(_controller.notes[index].id!);
                 Get.back();
               },
-              middleText: "Are you sure you want to Delete this note",
+              middleText: AppStrings.confirmDeleteNoteMessage,
               onCancel: () => Get.back(),
             ),
             onTap: () => Get.to(() => DetailsPage(
@@ -123,9 +125,9 @@ class NoteView extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(10.r),
               ),
-              padding: const EdgeInsets.all(15),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,28 +135,28 @@ class NoteView extends StatelessWidget {
                   Text(
                     //todo add note(title) from index
                     _controller.notes[index].title!,
-                    style: const TextStyle(
-                      fontSize: 21,
+                    style: TextStyle(
+                      fontSize: 21.sp,
                       fontWeight: FontWeight.bold,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     softWrap: false,
                   ),
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                   Text(
                     //todo add note(content) from index
                     _controller.notes[index].content!,
-                    style: const TextStyle(
-                      fontSize: 17,
+                    style: TextStyle(
+                      fontSize: 17.sp,
                     ),
                     maxLines: 6,
                     // overflow: TextOverflow.visible,
                   ),
-                  const SizedBox(
-                    height: 10,
+                  SizedBox(
+                    height: 10.h,
                   ),
                   Text(
                     //todo add note(date time) from index
@@ -179,12 +181,12 @@ class LoadingView extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Lottie.asset('assets/note.json'),
-        const SizedBox(
-          height: 50,
+        SizedBox(
+          height: 50.h,
         ),
-        const Text(
-          "You don't have any Notes",
-          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+        Text(
+          AppStrings.noNotesYet,
+          style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
         ),
       ],
     );
