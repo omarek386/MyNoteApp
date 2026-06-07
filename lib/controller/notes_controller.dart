@@ -103,8 +103,12 @@ class NotesController extends GetxController {
   }
 
   void shareNote(String title, String content) {
-    Share.share('''$title 
+    SharePlus.instance.share(
+      ShareParams(
+        text: '''$title 
     $content
-    form Rody Notes 💘  ''');
+    form Rody Notes 💘  ''',
+      ),
+    );
   }
 }

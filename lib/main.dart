@@ -2,20 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'views/home_page.dart';
+import 'views/coffee_lock_view.dart';
 import 'constants/app_strings.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  final isUnlocked = prefs.getBool('app_unlocked') ?? false;
+
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]).then((_) {
-    runApp(const MyApp());
+    runApp(MyApp(isUnlocked: isUnlocked));
   });
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isUnlocked;
+  const MyApp({super.key, required this.isUnlocked});
+
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
@@ -25,12 +32,12 @@ class MyApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           title: AppStrings.appTitle,
           theme: ThemeData(
-            appBarTheme: const AppBarTheme(color: Color(0xFFFF5C65)),
+            appBarTheme: const AppBarTheme(backgroundColor: Color(0xFFFF5C65)),
             floatingActionButtonTheme: const FloatingActionButtonThemeData(
               backgroundColor: Color(0xFFFF5C65),
             ),
           ),
-          home: HomePage(),
+          home: isUnlocked ? HomePage() : const CoffeeLockView(),
         );
       },
     );
