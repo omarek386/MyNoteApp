@@ -1,5 +1,5 @@
 import 'dart:developer';
-import 'package:share/share.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:asfasfasf/controller/database_service.dart';
 import 'package:asfasfasf/model/note_model.dart';
