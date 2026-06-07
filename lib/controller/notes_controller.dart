@@ -105,6 +105,6 @@ class NotesController extends GetxController {
   void shareNote(String title, String content) {
     Share.share('''$title 
     $content
-    form Yara Notes O 💘 Y''');
+    form Rody Notes 💘  ''');
   }
 }

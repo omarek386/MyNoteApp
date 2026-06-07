@@ -74,7 +74,7 @@ class popUpMenu extends StatelessWidget {
             Get.defaultDialog(
               textConfirm: AppStrings.deleteAll,
               confirmTextColor: Colors.black54,
-              buttonColor: Colors.amber,
+              buttonColor: const Color(0xFFFF5C65),
               onConfirm: () {
                 _controller.deleteAllNotes();
                 Get.back();
@@ -111,7 +111,7 @@ class NoteView extends StatelessWidget {
           return GestureDetector(
             onLongPress: () => Get.defaultDialog(
               confirmTextColor: Colors.black54,
-              buttonColor: Colors.amber,
+              buttonColor: const Color(0xFFFF5C65),
               onConfirm: () {
                 _controller.deleteNote(_controller.notes[index].id!);
                 Get.back();
@@ -180,7 +180,7 @@ class LoadingView extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Lottie.asset('assets/note.json'),
+        Image.asset('assets/sus.jpg'),
         SizedBox(
           height: 50.h,
         ),

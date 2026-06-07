@@ -139,7 +139,7 @@ class DetailsPage extends StatelessWidget {
                                 height: 15.h,
                               ),
                               Text(
-                                AppStrings.createdForYara,
+                                AppStrings.createdForRody,
                                 style: TextStyle(
                                   fontSize: 20.sp,
                                   fontWeight: FontWeight.bold,
