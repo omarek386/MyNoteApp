@@ -117,15 +117,15 @@ class _CoffeeLockViewState extends State<CoffeeLockView>
 
     switch (_state) {
       case LockState.initial:
-        questionText = "Do you want to drink coffee together Rody ? ☕";
+        questionText = "Do you want to drink coffee together name ? ☕";
         subtitleText = "Unlock the app by answering below 💖";
         break;
       case LockState.areYouSure:
-        questionText = "Are you sure Rody? 🥺";
+        questionText = "Are you sure name? 🥺";
         subtitleText = "Think carefully before choosing... 💕";
         break;
       case LockState.noOption:
-        questionText = "You don't have another option Rody! 🤫";
+        questionText = "You don't have another option name! 🤫";
         subtitleText = "Let's drink coffee together! ☕✨";
         break;
     }

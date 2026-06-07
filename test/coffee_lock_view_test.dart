@@ -19,7 +19,8 @@ void main() {
     );
   }
 
-  testWidgets('CoffeeLockView transitions correct on No clicks', (WidgetTester tester) async {
+  testWidgets('CoffeeLockView transitions correct on No clicks',
+      (WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(() {
@@ -31,7 +32,8 @@ void main() {
     await tester.pump();
 
     // Initial state
-    expect(find.text('Do you want to drink coffee together Rody ? ☕'), findsOneWidget);
+    expect(find.text('Do you want to drink coffee together name ? ☕'),
+        findsOneWidget);
     expect(find.text('Yes! ☕'), findsOneWidget);
     expect(find.text('No 😢'), findsOneWidget);
 
@@ -40,7 +42,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     // Are you sure state
-    expect(find.text('Are you sure Rody? 🥺'), findsOneWidget);
+    expect(find.text('Are you sure name? 🥺'), findsOneWidget);
     expect(find.text("No, I'm sure"), findsOneWidget);
 
     // Click "No, I'm sure" (meaning Yes, I am sure about saying no)
@@ -48,7 +50,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
 
     // You don't have another option state
-    expect(find.text("You don't have another option Rody! 🤫"), findsOneWidget);
+    expect(find.text("You don't have another option name! 🤫"), findsOneWidget);
     expect(find.text('Okay, Yes! 💖'), findsOneWidget);
     expect(find.text("No, I'm sure"), findsNothing);
     expect(find.text('No 😢'), findsNothing);

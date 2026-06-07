@@ -107,7 +107,7 @@ class NotesController extends GetxController {
       ShareParams(
         text: '''$title 
     $content
-    form Rody Notes 💘  ''',
+    form name Notes 💘  ''',
       ),
     );
   }
