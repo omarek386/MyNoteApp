@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,55:396685,100:79ADAD&height=210&section=header&text=MyNoteApp&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Offline-First%20Flutter%20Note-Taking%20App%20%C2%B7%20SQLite%20%26%20GetX&descAlignY=60&descSize=18&descColor=E6F2F2" alt="MyNoteApp Banner" />
+<img width="100%" src="assets/banner.svg" alt="MyNoteApp Banner" />
 
 <br />
 
@@ -259,6 +259,6 @@ MyNoteApp/
 
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,45:396685,100:21384A&height=110&section=footer" alt="MyNoteApp Footer" />
+<img width="100%" src="assets/footer.svg" alt="MyNoteApp Footer" />
 
 </div>
